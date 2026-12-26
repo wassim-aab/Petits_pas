@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petit Pas</title>
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#4a3fd1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:"Coda";src:url("fonts/Coda-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Coda";src:url("fonts/Coda-ExtraBold.ttf") format("truetype");font-weight:600 800;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#f5f4fb; --bg2:#ecebfa;
+  --paper:#fff; --ink:#17172b; --soft:#63657e; --line:#e3e2f0;
+  --tint:#ecebfc; --accent:#4a3fd1; --accent-ink:#fff;
+  --good:#1f6b3a; --good-tint:#e3f3e8; --bad:#b3261e; --bad-tint:#fbe9e7;
+  --shadow:0 1px 2px rgba(23,23,43,.04), 0 8px 24px rgba(74,63,209,.07);
+  --display:"Coda",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#0f1020;--bg2:#15162b;--paper:#1b1d33;--ink:#eceefb;--soft:#a2a5c0;--line:#2b2e4a;--tint:#262a52;--accent:#9d95ff;--accent-ink:#12132a;--good:#7fd49b;--good-tint:#17301f;--bad:#ff8a80;--bad-tint:#3a1d1d;--shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.28)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:15px/1.55 var(--body);
+  background:
+    radial-gradient(1200px 520px at 12% -8%, var(--tint) 0%, transparent 62%),
+    radial-gradient(900px 420px at 100% 0%, #dfe6ff 0%, transparent 55%),
+    linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%);
+  background-attachment:fixed;min-height:100vh}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(1200px 520px at 12% -8%, #23264d 0%, transparent 62%),radial-gradient(900px 420px at 100% 0%, #1a2340 0%, transparent 55%),linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%);background-attachment:fixed}}
+.page{max-width:920px;margin-inline:auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 64px;display:flex;flex-direction:column;gap:26px;min-width:0}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+h1{font:800 clamp(30px,5vw,44px)/1.12 var(--display);margin:0;letter-spacing:-.01em}
+h2{font:800 22px/1.3 var(--display);margin:0;text-wrap:balance}
+p{margin:0;max-width:70ch}
+.eyebrow{font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.note{font-size:13.5px;color:var(--soft)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;box-shadow:var(--shadow)}
+
+header{display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:10px;display:block;object-fit:cover;box-shadow:0 4px 14px rgba(74,63,209,.35)}
+.lede{color:var(--ink);font-size:15.5px;max-width:62ch}
+
+#form{display:grid;gap:14px;border-radius:16px;padding:18px}
+.row{display:grid;gap:6px}
+.row label{font:500 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+input,select,textarea{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;max-width:100%;width:100%;transition:border-color .15s, box-shadow .15s}
+textarea{resize:vertical;min-height:46px}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:500 14.5px var(--body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;padding:11px 18px;cursor:pointer;transition:transform .12s, filter .15s, box-shadow .15s}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default;filter:none;transform:none}
+#add{justify-self:start;font-weight:600;padding:12px 22px;box-shadow:0 6px 16px rgba(74,63,209,.25)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 11px;font-size:12.5px;border-radius:9px}
+button.ghost:hover{background:var(--tint);border-color:var(--accent);filter:none}
+.status{font-size:13.5px;color:var(--soft);min-height:1em}
+.status.bad{color:var(--bad)}
+.status.thinking{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:500}
+.spinner{width:14px;height:14px;border:2px solid color-mix(in srgb, var(--accent) 30%, transparent);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 15px;display:flex;flex-direction:column;gap:3px;min-width:150px;flex:1 1 150px;box-shadow:var(--shadow)}
+.stat b{font:600 26px/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--soft)}
+.stat.hi b{color:var(--accent)}
+
+#next{position:relative;overflow:hidden;border-radius:18px;padding:20px 20px 22px;border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  background:linear-gradient(160deg, color-mix(in srgb, var(--tint) 75%, var(--paper)) 0%, var(--paper) 58%)}
+#next::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 70%);pointer-events:none}
+#next h2{font-size:clamp(20px,2.6vw,26px);margin:8px 0 8px;position:relative;z-index:1}
+#next .note{margin-bottom:16px}
+#next #done{position:relative;z-index:1;padding:12px 22px;font-weight:600;box-shadow:0 8px 18px rgba(74,63,209,.28)}
+
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px;position:relative}
+.list li{display:flex;gap:11px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--paper);transition:border-color .15s, transform .15s, background .15s}
+.list li:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+.list li.done{opacity:.6;background:transparent}
+.list li.done .txt{text-decoration:line-through;text-decoration-color:color-mix(in srgb, var(--soft) 60%, transparent)}
+.list li .num{font:500 11.5px var(--mono);color:var(--soft);min-width:26px;height:26px;border-radius:999px;display:grid;place-items:center;background:var(--tint);flex:none;margin-top:0;font-variant-numeric:tabular-nums}
+.list li.now{border-color:var(--accent);box-shadow:0 6px 18px rgba(74,63,209,.12)}
+.list li.now .num{background:var(--accent);color:var(--accent-ink)}
+.list li .txt{flex:1;line-height:1.45}
+.list li button.ghost{align-self:center;flex:none}
+.list li.logique{border:0;background:transparent;padding:0 0 6px;box-shadow:none}
+.list li.logique .txt{font-size:13.5px;color:var(--soft)}
+
+.projets{display:grid;gap:11px}
+.projet{display:grid;gap:9px;padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--shadow)}
+.projet .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.projet .titre{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.projet .chip{font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);padding:4px 7px;border-radius:999px}
+.projet .top b{font-weight:600;font-size:15.5px}
+.projet .meta{font:12px var(--mono);color:var(--soft);white-space:nowrap}
+.bar{height:7px;background:var(--tint);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb, var(--accent) 55%, #7ad0ff));transition:width .35s ease}
+.projet .actions{display:flex;gap:8px;flex-wrap:wrap}
+.projet.actif{border-color:var(--accent);box-shadow:0 6px 18px rgba(74,63,209,.14);background:linear-gradient(160deg, color-mix(in srgb, var(--tint) 70%, var(--paper)) 0%, var(--paper) 70%)}
+.projet.actif .top b::after{content:"";margin:0}
+.projet button{min-height:40px}
+.projet button.del{background:transparent;color:var(--bad);border:1px solid var(--line);padding:6px 11px;font-size:12.5px;border-radius:9px}
+.list li button.ghost{min-height:40px;padding:6px 14px}
+.projet button.del:hover{background:var(--bad-tint);border-color:var(--bad);filter:none}
+footer{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--accent);font-weight:500;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 40%, transparent)}
+footer a:hover{border-bottom-color:var(--accent)}
+#board{display:flex;flex-direction:column;gap:22px}
+@media (max-width:520px){
+  .page{padding-top:20px;gap:22px}
+  #add{justify-self:stretch;width:100%}
+  #next #done{width:100%}
+  .stat{min-width:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">
+      <img class="logo" src="icon-64.png" alt="" width="34" height="34">
+      <p class="eyebrow">Petit Pas · découpage sur mesure</p>
+    </div>
+    <h1>Un projet. Des tout petits pas.</h1>
+    <p class="lede">Écris ce que tu veux accomplir. Un modèle le lit et t'invente une suite de petits pas faits pour <em>ce</em> projet-là — du plus facile au plus ambitieux. Tu coches, tu avances.</p>
+  </header>
+
+  <section class="card" id="form">
+    <div class="row">
+      <label for="projet">Mon projet</label>
+      <input id="projet" type="text" placeholder="ex. : réviser mon brevet d'histoire, apprendre l'espagnol, courir 5 km" autocomplete="off" enterkeyhint="go">
+    </div>
+    <div class="row">
+      <label for="contexte">Où j'en suis (facultatif)</label>
+      <textarea id="contexte" rows="2" placeholder="ex. : je pars de zéro, j'ai 2 semaines"></textarea>
+    </div>
+    <button id="add" type="button">Découper mon projet →</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="board" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="card" id="next">
+      <p class="eyebrow">Ton prochain petit pas</p>
+      <h2 id="nextTexte"></h2>
+      <p class="note" id="nextAide"></p>
+      <button id="done" type="button">Fait ✓</button>
+    </div>
+
+    <section id="all">
+      <p class="eyebrow">Le chemin complet</p>
+      <ul id="chemin" class="list"></ul>
+    </section>
+
+    <section>
+      <p class="eyebrow">Mes projets</p>
+      <div id="projets" class="projets"></div>
+    </section>
+  </section>
+
+  <p class="note" id="empty" hidden>Rien pour l'instant. Écris ton premier projet ci-dessus, même en trois mots.</p>
+
+  <footer>
+    <p class="note">Tes projets sont gardés sur cet appareil. Le découpage est généré par un modèle : il peut se tromper, à toi d'adapter.</p>
+    <p class="note"><a href="https://forms.gle/t2Mqjf87Trqif22z9" target="_blank" rel="noopener">Donner ton avis sur Petit Pas</a></p>
+  </footer>
+</div>
+
+<script>
+
+(function () {
+  var KEY = 'petitpas.v2';
+  // même origine : la page et l'API sont servies par le même serveur
+  var BASE = '';
+  // Deux modes :
+  //  - servi par le serveur (http://) : on appelle /api/decouper (clé côté serveur)
+  //  - page statique ouverte n'importe où (file://, GitHub Pages) : on appelle
+  //    l'API texte gratuite de Pollinations, sans clé et avec CORS ouvert.
+  var HORS_SERVEUR = location.protocol === 'file:';
+  // Par défaut la page fonctionne seule (page statique, GitHub Pages, Netlify…).
+  // Pour passer par ton propre serveur (clé côté serveur), mets ?serveur=1 dans l'URL
+  // ou définis window.PETITPAS_SERVEUR = true dans la page.
+  var STATIQUE = !(window.PETITPAS_SERVEUR || /[?&]serveur=1/.test(location.search));
+  var API_POLLINATIONS = 'https://text.pollinations.ai/openai';
+  var MODELE_POLLINATIONS = 'openai';
+  var state = { projets: [] };
+  var busy = false;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var d = JSON.parse(raw); if (d && Array.isArray(d.projets)) state = d; }
+    } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function nextIndex(p) {
+    for (var i = 0; i < p.etapes.length; i++) if (p.faites.indexOf(i) === -1) return i;
+    return -1;
+  }
+  function setStatus(msg, bad, thinking) {
+    var el = document.getElementById('status');
+    el.textContent = '';
+    if (thinking) {
+      el.className = 'status thinking';
+      var sp = document.createElement('span');
+      sp.className = 'spinner';
+      el.appendChild(sp);
+      var tx = document.createElement('span');
+      tx.textContent = msg || '';
+      el.appendChild(tx);
+      return;
+    }
+    el.className = 'status' + (bad ? ' bad' : '');
+    el.textContent = msg || '';
+  }
+
+  function render() {
+    var board = document.getElementById('board');
+    var empty = document.getElementById('empty');
+    if (!state.projets.length) {
+      board.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+    board.hidden = false;
+    empty.hidden = true;
+
+    var faits = 0, termines = 0;
+    state.projets.forEach(function (p) {
+      faits += p.faites.length;
+      if (nextIndex(p) === -1) termines++;
+    });
+    document.getElementById('stats').innerHTML =
+      '<div class="stat hi"><b>' + faits + '</b><span>pas faits</span></div>' +
+      '<div class="stat"><b>' + state.projets.length + '</b><span>projets</span></div>' +
+      '<div class="stat"><b>' + termines + '</b><span>terminés</span></div>';
+
+    renderNext();
+    renderChemin();
+    renderProjets();
+  }
+
+  function actifProjet() {
+    // priorité au projet que l'utilisateur a ouvert en dernier (celui qu'il vient de créer)
+    if (state.actifId) {
+      for (var k = 0; k < state.projets.length; k++) {
+        if (state.projets[k].id === state.actifId && nextIndex(state.projets[k]) !== -1) return state.projets[k];
+      }
+    }
+    for (var i = 0; i < state.projets.length; i++) {
+      if (nextIndex(state.projets[i]) !== -1) return state.projets[i];
+    }
+    return null;
+  }
+
+  function renderNext() {
+    var box = document.getElementById('next');
+    var actif = actifProjet();
+    if (!actif) {
+      box.querySelector('h2').textContent = 'Tous tes projets sont terminés 🎉';
+      document.getElementById('nextAide').textContent = 'Tu peux en ajouter un nouveau ci-dessus, ou relire le chemin parcouru.';
+      document.getElementById('done').style.display = 'none';
+      return;
+    }
+    document.getElementById('done').style.display = '';
+    var idx = nextIndex(actif);
+    document.getElementById('nextTexte').textContent = actif.etapes[idx];
+    document.getElementById('nextAide').textContent = 'Projet : ' + actif.texte + ' · étape ' + (idx + 1) + ' sur ' + actif.etapes.length + '. Une seule chose à la fois.';
+    document.getElementById('done').onclick = function () {
+      if (actif.faites.indexOf(idx) === -1) actif.faites.push(idx);
+      save();
+      render();
+    };
+  }
+
+  function renderChemin() {
+    var actif = actifProjet() || state.projets[0];
+    var ul = document.getElementById('chemin');
+    ul.innerHTML = '';
+    var next = nextIndex(actif);
+    if (actif.raison) {
+      var li0 = document.createElement('li');
+      li0.className = 'logique';
+      var pad0 = document.createElement('span');
+      pad0.className = 'num';
+      pad0.style.visibility = 'hidden';
+      var tx0 = document.createElement('span');
+      tx0.className = 'txt';
+      tx0.textContent = 'Logique du découpage : ' + actif.raison;
+      li0.appendChild(pad0);
+      li0.appendChild(tx0);
+      ul.appendChild(li0);
+    }
+    actif.etapes.forEach(function (etape, i) {
+      var li = document.createElement('li');
+      var fait = actif.faites.indexOf(i) !== -1;
+      if (fait) li.className = 'done';
+      if (i === next) li.className = 'now';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1) + '.';
+      var txt = document.createElement('span');
+      txt.className = 'txt';
+      txt.textContent = etape;
+      li.appendChild(num); li.appendChild(txt);
+      if (i === next) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ghost';
+        b.textContent = 'Fait ✓';
+        b.onclick = function () {
+          if (actif.faites.indexOf(i) === -1) actif.faites.push(i);
+          save();
+          render();
+        };
+        li.appendChild(b);
+      }
+      ul.appendChild(li);
+    });
+  }
+
+  function renderProjets() {
+    var wrap = document.getElementById('projets');
+    wrap.innerHTML = '';
+    state.projets.forEach(function (p, idx) {
+      var d = document.createElement('div');
+      d.className = 'projet';
+      var top = document.createElement('div');
+      top.className = 'top';
+      var titre = document.createElement('div');
+      titre.className = 'titre';
+      var b = document.createElement('b');
+      b.textContent = p.texte;
+      var meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = p.faites.length + ' / ' + p.etapes.length + ' pas';
+      if (p.id === state.actifId) {
+        d.className = 'projet actif';
+        var chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = 'en cours';
+        titre.appendChild(b);
+        titre.appendChild(chip);
+      } else {
+        titre.appendChild(b);
+      }
+      top.appendChild(titre); top.appendChild(meta);
+
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      var fill = document.createElement('i');
+      fill.style.width = Math.round(100 * p.faites.length / p.etapes.length) + '%';
+      bar.appendChild(fill);
+
+      var act = document.createElement('div');
+      act.className = 'actions';
+      var regen = document.createElement('button');
+      regen.type = 'button';
+      regen.className = 'ghost';
+      regen.textContent = 'Redécouper';
+      regen.onclick = function () { decouper(p.texte, p.contexte, idx); };
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.textContent = 'Retirer';
+      del.onclick = function () {
+        if (!confirm('Retirer « ' + p.texte + ' » ?')) return;
+        state.projets.splice(idx, 1);
+        save();
+        render();
+      };
+      var voir = document.createElement('button');
+      voir.type = 'button';
+      voir.className = 'ghost';
+      voir.textContent = 'Ouvrir';
+      voir.onclick = function () { state.actifId = p.id; save(); render(); };
+      act.appendChild(voir);
+      act.appendChild(regen); act.appendChild(del);
+
+      d.appendChild(top); d.appendChild(bar); d.appendChild(act);
+      wrap.appendChild(d);
+    });
+  }
+
+  // Appel direct à l'API texte gratuite de Pollinations (sans clé, CORS ouvert).
+  function appelPollinations(projet, contexte) {
+    var sys = 'Tu es un coach qui découpe un projet en tout petits pas. ' +
+      'Réponds UNIQUEMENT par un JSON valide, sans texte autour, de la forme ' +
+      '{"etapes":["...","..."],"raison":"..."}. ' +
+      "Règles : 8 à 12 étapes, dans l'ordre chronologique, de la plus facile à la plus ambitieuse ; " +
+      'chaque étape est concrète, réalisable en 5 à 20 minutes, commence par un verbe à l’infinitif ; ' +
+      'chaque étape parle du projet PRÉCIS donné ; pas de numérotation, pas de point final ; ' +
+      "les étapes s'enchaînent ; « raison » = une phrase courte (max 12 mots). " +
+      "Langue : celle du projet de l'utilisateur.";
+    var usr = 'Projet : "' + projet + '"' + (contexte ? '\nContexte : ' + contexte : '') +
+      '\nDécoupe ce projet précis en petits pas.';
+    return fetch(API_POLLINATIONS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: MODELE_POLLINATIONS,
+        messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
+        temperature: 0.7
+      })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (r.ok) {
+          try { return JSON.parse(t); } catch (e) { throw new Error('Réponse inattendue du service (pas du JSON). Réessaie.'); }
+        }
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) {}
+        var code = j && j.error && j.error.code;
+        if (code === 'FREE_LIMIT') throw new Error('Le service gratuit limite à 1 réponse toutes les 45 s. Réessaie dans un instant.');
+        if (r.status === 503 || code === 'SERVICE_UNAVAILABLE') throw new Error('Le service gratuit est saturé. Réessaie dans quelques secondes.');
+        throw new Error('API ' + r.status + (j && j.error && j.error.message ? ' : ' + j.error.message : ''));
+      });
+    }).then(function (data) {
+      var txt = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+      var o = extraireJson(txt);
+      if (!o) throw new Error('Réponse illisible du modèle');
+      var etapes = (o.etapes || []).map(function (x) {
+        return String(x).replace(/^\s*\d+[\.\)]\s*/, '').trim();
+      }).filter(function (x) { return x.length > 2; }).slice(0, 14);
+      if (etapes.length < 3) throw new Error('Trop peu d’étapes générées');
+      return { etapes: etapes, raison: String(o.raison || '').slice(0, 200) };
+    });
+  }
+
+  function extraireJson(txt) {
+    if (!txt) return null;
+    var t = String(txt).trim();
+    var fence = t.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fence) t = fence[1].trim();
+    var a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a === -1 || b === -1) return null;
+    try { var o = JSON.parse(t.slice(a, b + 1)); if (o && Array.isArray(o.etapes)) return o; } catch (e) {}
+    return null;
+  }
+
+  function decouper(projet, contexte, remplacerIdx) {
+    if (busy) return;
+    busy = true;
+    var btn = document.getElementById('add');
+    btn.disabled = true;
+    setStatus('Le modèle réfléchit à ton découpage… (10 à 30 s)', false, true);
+    var requete;
+    if (STATIQUE) {
+      requete = appelPollinations(projet, contexte || '').then(function (j) {
+        return { ok: true, j: { ok: true, etapes: j.etapes, raison: j.raison } };
+      });
+    } else {
+      requete = fetch(BASE + '/api/decouper', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ projet: projet, contexte: contexte || '' })
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    }
+    requete
+      .then(function (res) {
+        if (!res.ok || !res.j.ok) throw new Error((res.j && res.j.erreur) || 'Erreur du serveur');
+        var etapes = res.j.etapes;
+        if (typeof remplacerIdx === 'number' && state.projets[remplacerIdx]) {
+          state.projets[remplacerIdx].etapes = etapes;
+          state.projets[remplacerIdx].faites = [];
+          state.projets[remplacerIdx].raison = res.j.raison || '';
+        } else {
+          var nid = Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+          state.projets.push({
+            id: nid,
+            texte: projet, contexte: contexte || '', etapes: etapes,
+            faites: [], raison: res.j.raison || '', cree: Date.now()
+          });
+          state.actifId = nid;
+        }
+        save();
+        render();
+        setStatus('Découpage prêt : ' + etapes.length + ' petits pas.');
+      })
+      .catch(function (e) {
+        setStatus('Impossible de générer le découpage : ' + e.message, true);
+      })
+      .then(function () {
+        busy = false;
+        btn.disabled = false;
+      });
+  }
+
+  document.getElementById('add').onclick = function () {
+    var inp = document.getElementById('projet');
+    var t = inp.value.trim();
+    if (!t) { inp.focus(); return; }
+    var ctx = document.getElementById('contexte').value.trim();
+    decouper(t, ctx, null);
+    inp.value = '';
+    document.getElementById('contexte').value = '';
+  };
+  document.getElementById('projet').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') document.getElementById('add').click();
+  });
+
+  load();
+  render();
+})();
+
+</script>
+</body>
+</html>
